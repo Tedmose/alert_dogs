@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Header, Footer, HomePage } from '@/pages/HomePage';
-// HomePage is a named export
 import PublicMapPage from '@/pages/PublicMapPage';
 import ReportSubmissionPage from '@/pages/ReportSubmissionPage';
 import TrackReportPage from '@/pages/TrackReportPage';
@@ -11,7 +10,7 @@ function useHashRoute(): string {
   useEffect(() => {
     const onChange = () => {
       setHash(window.location.hash || '#/');
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', onChange);
     return () => window.removeEventListener('hashchange', onChange);
@@ -24,6 +23,9 @@ export default function App() {
 
   let page;
   switch (route) {
+    case '#/about':
+      page = <HomePage />;
+      break;
     case '#/report':
       page = <ReportSubmissionPage />;
       break;
@@ -31,19 +33,20 @@ export default function App() {
       page = <TrackReportPage />;
       break;
     case '#/dashboard':
-      page = <DashboardPage />;
-      break;
     case '#/admin':
       page = <DashboardPage />;
       break;
+    case '#/map':
+    case '#/':
     default:
       page = <PublicMapPage />;
+      break;
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col app-shell">
       <Header />
-      <main className="flex-1">{route === '#/' ? <HomePage /> : page}</main>
+      <main className="flex-1">{page}</main>
       <Footer />
     </div>
   );

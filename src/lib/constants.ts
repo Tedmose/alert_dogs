@@ -19,7 +19,7 @@ export const STATUSES = [
   { value: 'new', label: 'جديد', color: '#2563eb' },
   { value: 'under_review', label: 'قيد المراجعة', color: '#7c3aed' },
   { value: 'in_progress', label: 'قيد المعالجة', color: '#ea580c' },
-  { value: 'selected', label: 'تمت المعالجة', color: '#16a34a' },
+  { value: 'resolved', label: 'تمت المعالجة', color: '#16a34a' },
   { value: 'rejected', label: 'مرفوض', color: '#6b7280' },
 ] as const;
 
