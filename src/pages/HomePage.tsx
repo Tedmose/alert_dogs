@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { MapPin, FilePlus2, FileSearch, ShieldCheck, Menu, X, PawPrint, PhoneCall, ArrowUpLeft, CheckCircle2 } from 'lucide-react';
+import { MapPin, FilePlus2, FileSearch, ShieldCheck, Menu, X, PawPrint, PhoneCall, ArrowUpLeft, CheckCircle2, Home } from 'lucide-react';
 import { SAFETY_MESSAGE } from '@/lib/constants';
 
 const NAV = [
-  { hash: '#/', label: 'الخريطة التفاعلية', icon: MapPin },
+  { hash: '#/', label: 'الرئيسية', icon: Home },
+  { hash: '#/map', label: 'الخريطة التفاعلية', icon: MapPin },
   { hash: '#/about', label: 'عن المنصة', icon: ShieldCheck },
   { hash: '#/report', label: 'تقديم بلاغ', icon: FilePlus2 },
   { hash: '#/track', label: 'متابعة بلاغي', icon: FileSearch },
@@ -37,7 +38,7 @@ export function HomePage() {
               <FilePlus2 className="w-5 h-5" /> تقديم بلاغ جديد
               <ArrowUpLeft className="w-4 h-4" />
             </a>
-            <a href="#/" className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/5 px-5 py-3.5 font-bold hover:bg-white/10 transition">
+            <a href="#/map" className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/5 px-5 py-3.5 font-bold hover:bg-white/10 transition">
               <MapPin className="w-5 h-5" /> استعراض الخريطة
             </a>
           </div>
@@ -119,7 +120,7 @@ export function Header() {
 
         <nav className="hidden lg:flex items-center gap-1">
           {NAV.map((item) => {
-            const active = currentHash === item.hash || (currentHash === '#/map' && item.hash === '#/');
+            const active = currentHash === item.hash;
             return (
               <a
                 key={item.hash}
