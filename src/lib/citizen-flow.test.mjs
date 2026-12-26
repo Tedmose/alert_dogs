@@ -13,6 +13,12 @@ test('reports under review mark only the receipt step complete', () => {
   assert.deepEqual(result.steps.map((step) => step.state), ['done', 'current', 'upcoming', 'upcoming']);
 });
 
+
+test('reports in field intervention mark receipt and review as complete', () => {
+  const result = getReportTimeline('in_progress');
+  assert.deepEqual(result.steps.map((step) => step.state), ['done', 'done', 'current', 'upcoming']);
+});
+
 test('resolved reports show the treatment stage as current', () => {
   const result = getReportTimeline('resolved');
   assert.deepEqual(result.steps.map((step) => step.state), ['done', 'done', 'done', 'current']);
