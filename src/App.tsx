@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Header, Footer, HomePage } from '@/pages/HomePage';
+import CitizenHomePage from '@/pages/CitizenHomePage';
 import PublicMapPage from '@/pages/PublicMapPage';
 import ReportSubmissionPage from '@/pages/ReportSubmissionPage';
 import TrackReportPage from '@/pages/TrackReportPage';
@@ -36,10 +37,14 @@ export default function App() {
     case '#/admin':
       page = <DashboardPage />;
       break;
-    case '#/map':
     case '#/':
-    default:
+      page = <CitizenHomePage />;
+      break;
+    case '#/map':
       page = <PublicMapPage />;
+      break;
+    default:
+      page = <CitizenHomePage />;
       break;
   }
 
