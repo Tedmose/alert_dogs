@@ -3,7 +3,6 @@ import {
   Activity,
   AlertTriangle,
   CalendarDays,
-  CheckCircle2,
   Clock3,
   Crosshair,
   FilePlus2,
@@ -169,7 +168,7 @@ export default function PublicMapPage() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 -mt-8">
         <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 mb-5">
-          <StatCard icon={Activity} label="البلاغات المسجلة" value={stats.reports} hint="باستثناء البلاغات المرفوضة" tone="teal" />
+          <StatCard icon={Activity} label="البلاغات المسجلة" value={stats.reports} hint="من البيانات المحمّلة (حتى 500 بلاغ)" tone="teal" />
           <StatCard icon={PawPrint} label="الحيوانات المقدّرة" value={stats.animals} hint="وفق تقديرات المبلّغين" tone="amber" />
           <StatCard icon={Clock3} label="بلاغات نشطة" value={stats.active} hint="جديد أو قيد المراجعة والمعالجة" tone="blue" />
           <StatCard icon={AlertTriangle} label="حالات عالية الخطورة" value={stats.urgent} hint="خطورة مرتفعة أو إصابة مُبلغ عنها" tone="rose" />
