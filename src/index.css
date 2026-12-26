@@ -5,9 +5,17 @@
 @layer base {
   html {
     font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-slate-50 text-slate-800 antialiased;
+    background-color: #f4f7f6;
+  }
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: rgba(13, 148, 136, .18);
   }
 }
 
@@ -33,9 +41,25 @@
   .badge {
     @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-bold;
   }
+  .map-tool {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition hover:border-teal-200 hover:bg-teal-50 hover:text-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500;
+  }
+  .map-tool-active {
+    @apply border-teal-300 bg-teal-50 text-teal-800 shadow-sm;
+  }
+  .map-tool-location {
+    @apply border-teal-700 bg-teal-700 text-white hover:border-teal-800 hover:bg-teal-800 hover:text-white;
+  }
 }
 
-/* Leaflet in RTL: keep map controls LTR */
+.app-shell {
+  background: #f4f7f6;
+}
+
+.map-shell {
+  isolation: isolate;
+}
+
 .leaflet-container,
 .leaflet-control-container {
   direction: ltr;
@@ -46,9 +70,9 @@
   height: 100%;
   width: 100%;
   z-index: 0;
+  background: #e9efec;
 }
 
-/* marker cluster styling (inlined from leaflet.markercluster defaults) */
 .marker-cluster {
   background-clip: padding-box;
   border-radius: 20px;
@@ -71,6 +95,19 @@
 .marker-cluster-medium div { background-color: rgba(234, 88, 12, 0.75); }
 .marker-cluster-large { background-color: rgba(220, 38, 38, 0.35); }
 .marker-cluster-large div { background-color: rgba(220, 38, 38, 0.75); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .map-tool, .map-shell, .card {
+    transition-duration: 180ms;
+  }
+}
+
+@media (max-width: 639px) {
+  .leaflet-bottom.leaflet-right .leaflet-control-attribution {
+    max-width: 72vw;
+    white-space: normal;
+  }
+}
 
 @media print {
   .no-print { display: none !important; }
