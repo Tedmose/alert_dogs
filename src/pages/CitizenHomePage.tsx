@@ -2,7 +2,7 @@ import {
   ArrowLeft,
   FilePlus2,
   FileSearch,
-  MapPinned,
+  MapPin,
   PawPrint,
   ShieldCheck,
   Crosshair,
@@ -30,7 +30,7 @@ const SERVICES = [
     title: 'مشاهدة الخريطة',
     description: 'اطلع على البلاغات المنشورة في مختلف مناطق بلدية إقلي.',
     action: 'فتح الخريطة',
-    icon: MapPinned,
+    icon: MapPin,
   },
 ];
 
