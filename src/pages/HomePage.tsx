@@ -150,7 +150,7 @@ export function Header() {
       {open && (
         <nav className="lg:hidden border-t border-slate-100 bg-white px-4 py-3 shadow-lg">
           {NAV.map((item) => {
-            const active = currentHash === item.hash || (currentHash === '#/map' && item.hash === '#/');
+            const active = currentHash === item.hash;
             return (
               <a key={item.hash} href={item.hash} onClick={() => setOpen(false)} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold transition ${active ? 'bg-teal-50 text-teal-800' : 'text-slate-700 hover:bg-slate-50'}`}>
                 <item.icon className="w-4 h-4" />
