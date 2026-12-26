@@ -337,37 +337,43 @@ export default function ReportSubmissionPage() {
         p_source_hash: deviceSourceHash(),
       });
       if (rpcError || !data || data.error) {
-        showFailure(data?.error ?? 'server');
+        const message = rpcError?.message?.toLowerCase() ?? '';
+        const networkFailure = ['fetch', 'network', 'connection', 'load failed', 'offline'].some((term) => message.includes(term));
+        showFailure(data?.error ?? (networkFailure ? 'network' : 'server'));
         return;
       }
 
       if (form.images.length > 0 && data.tracking_code) {
-        const lookup = await supabase
-          .from('reports')
-          .select('id')
-          .eq('tracking_code', data.tracking_code)
-          .maybeSingle();
-        if (lookup.data?.id) {
-          for (const image of form.images) {
-            try {
-              const blob = await compressImage(image);
-              const path = `${lookup.data.id}/${crypto.randomUUID()}.jpg`;
-              const upload = await supabase.storage.from('report-media').upload(path, blob, {
-                contentType: 'image/jpeg',
-                upsert: false,
-              });
-              if (!upload.error) {
-                await supabase.from('report_media').insert({
-                  report_id: lookup.data.id,
-                  storage_path: path,
-                  mime_type: 'image/jpeg',
-                  size_bytes: blob.size,
+        try {
+          const lookup = await supabase
+            .from('reports')
+            .select('id')
+            .eq('tracking_code', data.tracking_code)
+            .maybeSingle();
+          if (lookup.data?.id) {
+            for (const image of form.images) {
+              try {
+                const blob = await compressImage(image);
+                const path = `${lookup.data.id}/${crypto.randomUUID()}.jpg`;
+                const upload = await supabase.storage.from('report-media').upload(path, blob, {
+                  contentType: 'image/jpeg',
+                  upsert: false,
                 });
+                if (!upload.error) {
+                  await supabase.from('report_media').insert({
+                    report_id: lookup.data.id,
+                    storage_path: path,
+                    mime_type: 'image/jpeg',
+                    size_bytes: blob.size,
+                  });
+                }
+              } catch {
+                // A failed photo must not block the report itself.
               }
-            } catch {
-              // A failed photo must not block the report itself.
             }
           }
+        } catch {
+          // The report was already accepted; a media lookup failure must not invite a duplicate submission.
         }
       }
 
