@@ -28,7 +28,13 @@ export default function TrackReportPage() {
         p_secret: secret.trim(),
       });
       if (rpcError || !data || data.error) {
-        setError('لم يتم العثور على بلاغ مطابق. تأكد من صحة رمز التتبع والرمز السري.');
+        const message = rpcError?.message?.toLowerCase() ?? '';
+        const networkFailure = ['fetch', 'network', 'connection', 'load failed', 'offline'].some((term) => message.includes(term));
+        setError(
+          networkFailure
+            ? 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم حاول مرة أخرى.'
+            : 'لم يتم العثور على بلاغ مطابق. تأكد من صحة رمز التتبع والرمز السري.',
+        );
         return;
       }
       setReport(data as TrackedReport);
